@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End of Year Chores</title>
+    <style>
+        :root {
+            --bg-color: #fdf6e3;
+            --card-bg: #ffffff;
+            --primary: #FF8BA7;
+            --secondary: #FAEE1C;
+            --text: #2c3e50;
+            --shadow: 0 10px 20px rgba(0,0,0,0.08);
+            --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        /* Container for the 3 Tiles */
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* The Tile/Card Styling */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            width: 300px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Decorative top borders for distinctiveness */
+        .card.library { border-top-color: #4ecdc4; }
+        .card.recycle { border-top-color: #a8e6cf; }
+        .card.boards { border-top-color: #ff8b94; }
+
+        /* The Sketches (SVG) */
+        .sketch {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin: 10px 0;
+        }
+
+        .status {
+            margin-top: auto;
+            width: 100%;
+            padding-top: 20px;
+        }
+
+        .volunteer-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+            text-align: left;
+            font-size: 0.9rem;
+            min-height: 40px;
+            color: #555;
+        }
+
+        .volunteer-list li {
+            background: #f0f0f0;
+            margin-bottom: 5px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Buttons */
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #ff6b81;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>✨ Classroom Helpers Needed! ✨</h1>
+    <p class="subtitle">Please sign up for an End-of-Year chore below.</p>
+
+    <div class="container">
+
+        <div class="card library">
+            <svg class="sketch" viewBox="0 0 100 100" fill="none" stroke="#4ecdc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="10" y1="90" x2="90" y2="90" />
+                <rect x="20" y="50" width="10" height="40" rx="2" />
+                <rect x="32" y="40" width="12" height="50" rx="2" stroke="#ff6b6b"/>
+                <path d="M50 90 L60 45 L70 90" /> <rect x="72" y="60" width="8" height="30" rx="1" />
+            </svg>
+            <h2>Return Books</h2>
+            <p>Gather all classroom books and return them to the school library.</p>
+            
+            <div class="status">
+                <ul class="volunteer-list" id="list-library"></ul>
+                <button onclick="signUp('library', 2)">I'll do this! (Max 2)</button>
+            </div>
+        </div>
+
+        <div class="card recycle">
+            <svg class="sketch" viewBox="0 0 100 100" fill="none" stroke="#a8e6cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M30 30 L35 90 L65 90 L70 30" />
+                <line x1="25" y1="30" x2="75" y2="30" />
+                <path d="M40 50 L50 60 L60 50" stroke="#2ecc71" />
+                <path d="M50 60 L50 40" stroke="#2ecc71"/>
+                <rect x="35" y="10" width="15" height="20" transform="rotate(-10 35 10)" stroke="#666"/>
+                <rect x="55" y="15" width="15" height="15" transform="rotate(10 55 15)" stroke="#666"/>
+            </svg>
+            <h2>Recycle Papers</h2>
+            <p>Collect all scrap paper and empty the classroom recycle bin.</p>
+
+            <div class="status">
+                <ul class="volunteer-list" id="list-recycle"></ul>
+                <button onclick="signUp('recycle', 3)">I'll do this! (Max 3)</button>
+            </div>
+        </div>
+
+        <div class="card boards">
+            <svg class="sketch" viewBox="0 0 100 100" fill="none" stroke="#ff8b94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="10" y="20" width="80" height="60" rx="2" />
+                <rect x="20" y="30" width="20" height="25" fill="#fff" stroke-dasharray="2 2"/>
+                <circle cx="30" cy="35" r="2" fill="#333" stroke="none"/> <rect x="55" y="40" width="25" height="20" fill="#fff"/>
+                <circle cx="67" cy="45" r="2" fill="#333" stroke="none"/> <path d="M20 90 Q25 80 30 90" stroke="#ccc"/>
+            </svg>
+            <h2>Clear Pin Boards</h2>
+            <p>Remove old artwork and take down all staples from the bulletin boards.</p>
+
+            <div class="status">
+                <ul class="volunteer-list" id="list-boards"></ul>
+                <button onclick="signUp('boards', 2)">I'll do this! (Max 2)</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Store volunteers in memory
+        const volunteers = {
+            library: [],
+            recycle: [],
+            boards: []
+        };
+
+        function signUp(choreId, maxSlots) {
+            const currentCount = volunteers[choreId].length;
+
+            if (currentCount >= maxSlots) {
+                alert("This chore is already full! Please pick another one.");
+                return;
+            }
+
+            const name = prompt("What is your name?");
+            
+            if (name && name.trim() !== "") {
+                volunteers[choreId].push(name);
+                updateDisplay(choreId, maxSlots);
+            }
+        }
+
+        function updateDisplay(choreId, maxSlots) {
+            const listElement = document.getElementById(`list-${choreId}`);
+            const btnElement = listElement.nextElementSibling; // Get the button
+            
+            // Clear current list
+            listElement.innerHTML = "";
+
+            // Add names
+            volunteers[choreId].forEach(name => {
+                const li = document.createElement("li");
+                li.textContent = "✅ " + name;
+                listElement.appendChild(li);
+            });
+
+            // Check if full
+            if (volunteers[choreId].length >= maxSlots) {
+                btnElement.textContent = "Full";
+                btnElement.disabled = true;
+                btnElement.style.backgroundColor = "#95a5a6";
+            } else {
+                const spotsLeft = maxSlots - volunteers[choreId].length;
+                btnElement.textContent = `Sign Up (${spotsLeft} spots left)`;
+            }
+        }
+
+        // Initialize button text
+        updateDisplay('library', 2);
+        updateDisplay('recycle', 3);
+        updateDisplay('boards', 2);
+    </script>
+
+</body>
+</html>
